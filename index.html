@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project: Hiring Ali Aboushaaban | JobTread</title>
+  <meta name="description" content="Customer Success Manager candidate review — a JobTread project dashboard experience.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            jt: {
+              orange: '#F97316',
+              'orange-dark': '#EA580C',
+              'orange-light': '#FFF7ED',
+              navy: '#0F172A',
+              slate: '#1E293B',
+              'slate-mid': '#334155',
+              gray: '#64748B',
+              'gray-light': '#94A3B8',
+              border: '#E2E8F0',
+              bg: '#F8FAFC',
+              'bg-warm': '#FFFBF5',
+              card: '#FFFFFF',
+              success: '#16A34A',
+              'success-light': '#F0FDF4',
+              blue: '#3B82F6',
+              'blue-light': '#EFF6FF',
+            }
+          },
+          boxShadow: {
+            'card': '0 1px 3px 0 rgba(0,0,0,0.06), 0 1px 2px -1px rgba(0,0,0,0.06)',
+            'card-hover': '0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04)',
+            'nav': '0 1px 3px 0 rgba(0,0,0,0.08)',
+            'elevated': '0 4px 12px rgba(0,0,0,0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Blueprint grid background */
+    .blueprint-bg {
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Animated elements */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+    .reveal-delay-7 { transition-delay: 0.7s; }
+
+    /* Progress bar animation */
+    .progress-fill {
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .progress-fill.animate {
+      width: var(--target-width);
+    }
+
+    /* Card hover */
+    .card-interactive {
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .card-interactive:hover {
+      box-shadow: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+      transform: translateY(-2px);
+    }
+
+    /* Number counter */
+    .counter-value {
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Timeline connector */
+    .timeline-line {
+      height: 0;
+      transition: height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .timeline-line.animate {
+      height: 100%;
+    }
+
+    /* Verified badge pulse */
+    @keyframes subtle-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+
+    /* Workflow card border animation */
+    .workflow-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .workflow-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #F97316, #FB923C);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .workflow-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Video container glow */
+    .video-glow {
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.1),
+                  0 20px 60px -10px rgba(249, 115, 22, 0.1);
+    }
+
+    /* KPI card */
+    .kpi-card {
+      border-left: 3px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .kpi-card:hover {
+      border-left-color: #F97316;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    /* Smooth scroll offset for fixed nav */
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
+    /* Status badge */
+    .status-badge {
+      animation: subtle-pulse 3s ease-in-out infinite;
+    }
+
+    /* Checklist check animation */
+    .check-item {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .check-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Star rating */
+    .star-filled {
+      color: #F97316;
+    }
+
+    /* Mobile nav */
+    @media (max-width: 768px) {
+      .nav-meta { display: none; }
+      .nav-meta-mobile { display: flex !important; }
+    }
+    @media (min-width: 769px) {
+      .nav-meta-mobile { display: none !important; }
+    }
+
+    /* Approval section gradient */
+    .approval-gradient {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFF7ED 100%);
+    }
+  </style>
+</head>
+
+<body class="blueprint-bg">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-nav border-b border-jt-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <!-- Main nav row -->
+      <div class="flex items-center justify-between h-14 sm:h-16">
+
+        <!-- Logo + Project name -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <!-- JobTread-inspired logo mark -->
+          <div class="flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 bg-jt-orange rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-sm sm:text-base">JT</span>
+          </div>
+          <div class="hidden sm:block h-8 w-px bg-jt-border"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-jt-gray font-medium uppercase tracking-wider hidden sm:inline">Project</span>
+              <span class="text-xs text-jt-gray hidden sm:inline">/</span>
+              <span class="text-sm font-semibold text-jt-slate truncate">Hiring Ali Aboushaaban</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nav meta — desktop -->
+        <div class="nav-meta flex items-center gap-4 lg:gap-6">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200 status-badge">
+              <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+              Ready For Review
+            </span>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-1.5 text-xs text-jt-gray">
+            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+            <span>JobTread Hiring Team</span>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-1.5 text-xs text-jt-gray">
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            <span>Updated today</span>
+          </div>
+
+          <!-- Progress indicator -->
+          <div class="flex items-center gap-2">
+            <div class="w-20 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full bg-jt-orange rounded-full progress-fill" style="--target-width: 98%"></div>
+            </div>
+            <span class="text-xs font-semibold text-jt-orange">98%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile meta row -->
+      <div class="nav-meta-mobile flex items-center justify-between pb-2 gap-2" style="display: none;">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-green-50 text-green-700 border border-green-200 status-badge">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+          Ready For Review
+        </span>
+        <div class="flex items-center gap-2">
+          <div class="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div class="h-full bg-jt-orange rounded-full progress-fill" style="--target-width: 98%"></div>
+          </div>
+          <span class="text-[11px] font-semibold text-jt-orange">98%</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <main class="pt-20 sm:pt-24 pb-0">
+
+    <!-- ==================== LATEST PROJECT UPDATE (VIDEO) — LEAD WITH THIS ==================== -->
+    <section id="video" class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16">
+
+      <div class="reveal flex items-center gap-2 mb-4">
+        <i data-lucide="video" class="w-4 h-4 text-jt-gray"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">Latest Project Update</span>
+        <span class="ml-auto text-xs text-jt-gray-light flex items-center gap-1">
+          <i data-lucide="clock" class="w-3 h-3"></i>
+          2 min
+        </span>
+      </div>
+
+      <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-card overflow-hidden">
+        <div class="p-4 sm:p-6 border-b border-jt-border">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold text-jt-navy mb-1">Candidate Introduction</h1>
+              <p class="text-sm text-jt-gray leading-relaxed max-w-2xl">
+                A quick overview of who I am, how I've used JobTread, and why I believe I'd be a great addition to the Customer Success team.
+              </p>
+            </div>
+            <span class="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-blue-50 text-blue-600 border border-blue-200">
+              <i data-lucide="pin" class="w-3 h-3"></i>
+              Pinned
+            </span>
+          </div>
+        </div>
+
+        <!-- Video embed container -->
+        <div class="bg-jt-navy p-3 sm:p-6">
+          <div class="video-glow rounded-lg overflow-hidden">
+            <div class="relative w-full" style="padding-bottom: 56.25%;">
+              <iframe src="https://www.loom.com/embed/00e4fc770c3e4ef5a7e82a2be2768cbd" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen class="absolute inset-0 w-full h-full" style="border-radius: 8px;"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 bg-gray-50/50 border-t border-jt-border">
+          <div class="flex items-center gap-4 text-xs text-jt-gray">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="user" class="w-3.5 h-3.5"></i>
+              <span>Ali Aboushaaban</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              <span>June 2026</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+              <span>Introduction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== PROJECT OVERVIEW ==================== -->
+    <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16">
+
+      <!-- Section label -->
+      <div class="reveal flex items-center gap-2 mb-4">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 text-jt-gray"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">Project Overview</span>
+      </div>
+
+      <!-- Main overview card -->
+      <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-card p-6 sm:p-8 lg:p-10">
+
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 lg:gap-10">
+
+          <!-- Left: title + summary -->
+          <div class="flex-1 min-w-0">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-jt-navy leading-tight mb-3">
+              Customer Success Candidate Review
+            </h2>
+            <p class="text-base sm:text-lg text-jt-gray leading-relaxed max-w-2xl">
+              I'm applying because I already know both your product and your customers. This isn't a resume — it's a project review built the way your team would build one.
+            </p>
+          </div>
+
+          <!-- Right: candidate info card -->
+          <div class="flex-shrink-0 lg:w-64">
+            <div class="bg-jt-bg rounded-lg border border-jt-border p-4">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-jt-orange/10 flex items-center justify-center">
+                  <span class="text-jt-orange font-bold text-sm">AA</span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-jt-slate">Ali Aboushaaban</div>
+                  <div class="text-xs text-jt-gray">CSM Candidate</div>
+                </div>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-jt-gray">Role</span>
+                  <span class="font-medium text-jt-slate">Customer Success Manager</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-jt-gray">Background</span>
+                  <span class="font-medium text-jt-slate">Commercial Construction</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-jt-gray">JobTread User</span>
+                  <span class="font-medium text-jt-success">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status widgets -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-8">
+
+          <div class="reveal reveal-delay-2 bg-jt-success-light rounded-lg border border-green-200 p-3 sm:p-4 flex items-center gap-2.5">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+              <i data-lucide="check" class="w-4 h-4 text-jt-success"></i>
+            </div>
+            <div>
+              <div class="text-[11px] sm:text-xs text-green-600 font-medium leading-tight">Construction Experience</div>
+              <div class="text-xs font-semibold text-jt-success">Verified</div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-3 bg-jt-success-light rounded-lg border border-green-200 p-3 sm:p-4 flex items-center gap-2.5">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+              <i data-lucide="check" class="w-4 h-4 text-jt-success"></i>
+            </div>
+            <div>
+              <div class="text-[11px] sm:text-xs text-green-600 font-medium leading-tight">Daily JobTread User</div>
+              <div class="text-xs font-semibold text-jt-success">Verified</div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-4 bg-jt-success-light rounded-lg border border-green-200 p-3 sm:p-4 flex items-center gap-2.5">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+              <i data-lucide="check" class="w-4 h-4 text-jt-success"></i>
+            </div>
+            <div>
+              <div class="text-[11px] sm:text-xs text-green-600 font-medium leading-tight">Customer Communication</div>
+              <div class="text-xs font-semibold text-jt-success">Verified</div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-5 bg-jt-success-light rounded-lg border border-green-200 p-3 sm:p-4 flex items-center gap-2.5">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+              <i data-lucide="check" class="w-4 h-4 text-jt-success"></i>
+            </div>
+            <div>
+              <div class="text-[11px] sm:text-xs text-green-600 font-medium leading-tight">Workflow Optimization</div>
+              <div class="text-xs font-semibold text-jt-success">Verified</div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-6 bg-jt-orange-light rounded-lg border border-orange-200 p-3 sm:p-4 col-span-2 sm:col-span-1">
+            <div class="text-[11px] sm:text-xs text-jt-orange font-medium mb-1">CS Potential</div>
+            <div class="flex items-center gap-0.5">
+              <i data-lucide="star" class="w-4 h-4 text-jt-orange fill-jt-orange star-filled"></i>
+              <i data-lucide="star" class="w-4 h-4 text-jt-orange fill-jt-orange star-filled"></i>
+              <i data-lucide="star" class="w-4 h-4 text-jt-orange fill-jt-orange star-filled"></i>
+              <i data-lucide="star" class="w-4 h-4 text-jt-orange fill-jt-orange star-filled"></i>
+              <i data-lucide="star" class="w-4 h-4 text-jt-orange fill-jt-orange star-filled"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <a href="#highlights" class="inline-flex items-center gap-2 px-6 py-3 bg-jt-orange hover:bg-jt-orange-dark text-white font-semibold text-sm rounded-lg transition-colors shadow-sm">
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            Continue Review
+          </a>
+          <a href="#approval" class="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-gray-50 text-jt-slate font-medium text-sm rounded-lg border border-jt-border transition-colors">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            Skip to Project Approval
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== PROJECT HIGHLIGHTS ==================== -->
+    <section id="highlights" class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16">
+
+      <div class="reveal flex items-center gap-2 mb-4">
+        <i data-lucide="sparkles" class="w-4 h-4 text-jt-gray"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">Project Highlights</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+
+        <!-- Card 1 -->
+        <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-card p-6 card-interactive workflow-card">
+          <div class="w-10 h-10 rounded-lg bg-jt-orange-light flex items-center justify-center mb-4">
+            <i data-lucide="box" class="w-5 h-5 text-jt-orange"></i>
+          </div>
+          <h3 class="text-base font-bold text-jt-navy mb-2">Knows Your Product</h3>
+          <p class="text-sm text-jt-gray leading-relaxed">
+            Used JobTread daily to manage scheduling, budgets, daily logs, and project communication across commercial construction projects.
+          </p>
+          <div class="mt-4 pt-3 border-t border-jt-border">
+            <div class="flex items-center gap-1.5 text-xs font-medium text-jt-success">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+              Active daily user
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="reveal reveal-delay-2 bg-white rounded-xl border border-jt-border shadow-card p-6 card-interactive workflow-card">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-5 h-5 text-jt-blue"></i>
+          </div>
+          <h3 class="text-base font-bold text-jt-navy mb-2">Knows Your Customers</h3>
+          <p class="text-sm text-jt-gray leading-relaxed">
+            Worked directly with contractors, subcontractors, vendors, clients, inspectors, and internal teams — the same people who use JobTread every day.
+          </p>
+          <div class="mt-4 pt-3 border-t border-jt-border">
+            <div class="flex items-center gap-1.5 text-xs font-medium text-jt-success">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+              Cross-functional experience
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="reveal reveal-delay-3 bg-white rounded-xl border border-jt-border shadow-card p-6 card-interactive workflow-card">
+          <div class="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center mb-4">
+            <i data-lucide="heart-handshake" class="w-5 h-5 text-jt-success"></i>
+          </div>
+          <h3 class="text-base font-bold text-jt-navy mb-2">Customer First</h3>
+          <p class="text-sm text-jt-gray leading-relaxed">
+            Enjoys solving problems, improving workflows, and helping people succeed. The kind of work that makes Customer Success meaningful.
+          </p>
+          <div class="mt-4 pt-3 border-t border-jt-border">
+            <div class="flex items-center gap-1.5 text-xs font-medium text-jt-success">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+              Natural problem solver
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== PROJECT TIMELINE ==================== -->
+    <section id="timeline" class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16">
+
+      <div class="reveal flex items-center gap-2 mb-4">
+        <i data-lucide="git-branch" class="w-4 h-4 text-jt-gray"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">Project Timeline</span>
+      </div>
+
+      <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-card p-6 sm:p-8">
+
+        <!-- Desktop timeline -->
+        <div class="hidden md:block">
+          <div class="relative flex items-start justify-between">
+
+            <!-- Connecting line background -->
+            <div class="absolute top-5 left-[calc(16.67%)] right-[calc(16.67%)] h-0.5 bg-gray-100"></div>
+            <!-- Connecting line animated -->
+            <div class="absolute top-5 left-[calc(16.67%)] h-0.5 bg-jt-orange rounded-full progress-fill" style="--target-width: 100%; max-width: calc(100% - 33.34%)"></div>
+
+            <!-- Phase 1 -->
+            <div class="reveal reveal-delay-2 relative flex flex-col items-center text-center w-1/3 z-10">
+              <div class="w-10 h-10 rounded-full bg-jt-orange flex items-center justify-center mb-3 shadow-sm">
+                <i data-lucide="hard-hat" class="w-5 h-5 text-white"></i>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-jt-orange mb-1">Foundation</span>
+              <h4 class="text-sm font-bold text-jt-navy mb-1">Field Supervisor</h4>
+              <p class="text-xs text-jt-gray max-w-[180px]">Hands-on field experience managing crews and daily operations</p>
+              <span class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-50 text-green-600 border border-green-200">
+                <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                Complete
+              </span>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="reveal reveal-delay-3 relative flex flex-col items-center text-center w-1/3 z-10">
+              <div class="w-10 h-10 rounded-full bg-jt-orange flex items-center justify-center mb-3 shadow-sm">
+                <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-jt-orange mb-1">Structural Work</span>
+              <h4 class="text-sm font-bold text-jt-navy mb-1">Asst. Project Manager</h4>
+              <p class="text-xs text-jt-gray max-w-[180px]">Managing budgets, schedules, clients, subs, and project delivery</p>
+              <span class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-50 text-green-600 border border-green-200">
+                <i data-lucide="check" class="w-2.5 h-2.5"></i>
+                Complete
+              </span>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="reveal reveal-delay-4 relative flex flex-col items-center text-center w-1/3 z-10">
+              <div class="w-10 h-10 rounded-full bg-jt-orange flex items-center justify-center mb-3 shadow-sm ring-4 ring-jt-orange/20">
+                <i data-lucide="trophy" class="w-5 h-5 text-white"></i>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-jt-orange mb-1">Project Completion</span>
+              <h4 class="text-sm font-bold text-jt-navy mb-1">Customer Success Manager</h4>
+              <p class="text-xs text-jt-gray max-w-[180px]">Ready to help contractors get the most from JobTread</p>
+              <span class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-orange-50 text-jt-orange border border-orange-200">
+                <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
+                In Progress
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile timeline (vertical) -->
+        <div class="md:hidden space-y-0">
+
+          <div class="reveal reveal-delay-2 relative flex gap-4">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full bg-jt-orange flex items-center justify-center z-10">
+                <i data-lucide="hard-hat" class="w-4 h-4 text-white"></i>
+              </div>
+              <div class="w-0.5 flex-1 bg-jt-orange my-2"></div>
+            </div>
+            <div class="pb-6">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-jt-orange">Foundation</span>
+              <h4 class="text-sm font-bold text-jt-navy">Field Supervisor</h4>
+              <p class="text-xs text-jt-gray mt-1">Hands-on field experience managing crews and daily operations</p>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-3 relative flex gap-4">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full bg-jt-orange flex items-center justify-center z-10">
+                <i data-lucide="building-2" class="w-4 h-4 text-white"></i>
+              </div>
+              <div class="w-0.5 flex-1 bg-jt-orange my-2"></div>
+            </div>
+            <div class="pb-6">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-jt-orange">Structural Work</span>
+              <h4 class="text-sm font-bold text-jt-navy">Asst. Project Manager</h4>
+              <p class="text-xs text-jt-gray mt-1">Managing budgets, schedules, clients, subs, and project delivery</p>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-4 relative flex gap-4">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full bg-jt-orange flex items-center justify-center z-10 ring-4 ring-jt-orange/20">
+                <i data-lucide="trophy" class="w-4 h-4 text-white"></i>
+              </div>
+            </div>
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-jt-orange">Project Completion</span>
+              <h4 class="text-sm font-bold text-jt-navy">Customer Success Manager</h4>
+              <p class="text-xs text-jt-gray mt-1">Ready to help contractors get the most from JobTread</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== JOBTREAD WORKFLOW EXPERIENCE ==================== -->
+    <section id="workflow" class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16">
+
+      <div class="reveal flex items-center gap-2 mb-1">
+        <i data-lucide="workflow" class="w-4 h-4 text-jt-gray"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">JobTread Workflow Experience</span>
+      </div>
+      <p class="reveal text-sm text-jt-gray mb-5">Modules I've used daily to manage commercial construction projects.</p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+
+        <!-- Scheduling -->
+        <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+              <i data-lucide="calendar-days" class="w-4 h-4 text-jt-blue"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">Scheduling</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-blue-50 rounded-full h-2">
+                <div class="bg-jt-blue h-2 rounded-full progress-fill" style="--target-width: 92%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Gantt charts, milestones</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Sub coordination</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RFIs -->
+        <div class="reveal reveal-delay-2 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center">
+              <i data-lucide="file-question" class="w-4 h-4 text-purple-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">RFIs</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-purple-50 rounded-full h-2">
+                <div class="bg-purple-500 h-2 rounded-full progress-fill" style="--target-width: 88%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Request tracking</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Response management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submittals -->
+        <div class="reveal reveal-delay-3 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center">
+              <i data-lucide="file-check" class="w-4 h-4 text-amber-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">Submittals</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-amber-50 rounded-full h-2">
+                <div class="bg-amber-500 h-2 rounded-full progress-fill" style="--target-width: 85%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Document approvals</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Vendor coordination</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Logs -->
+        <div class="reveal reveal-delay-4 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-teal-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">Daily Logs</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-teal-50 rounded-full h-2">
+                <div class="bg-teal-500 h-2 rounded-full progress-fill" style="--target-width: 95%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Field reports</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Photo documentation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tasks -->
+        <div class="reveal reveal-delay-5 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center">
+              <i data-lucide="list-checks" class="w-4 h-4 text-indigo-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">Tasks</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-indigo-50 rounded-full h-2">
+                <div class="bg-indigo-500 h-2 rounded-full progress-fill" style="--target-width: 90%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Assignment & tracking</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Priority management</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Communication -->
+        <div class="reveal reveal-delay-6 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-rose-50 flex items-center justify-center">
+              <i data-lucide="message-square" class="w-4 h-4 text-rose-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">Communication</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-rose-50 rounded-full h-2">
+                <div class="bg-rose-500 h-2 rounded-full progress-fill" style="--target-width: 96%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Client messaging</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Team coordination</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspections -->
+        <div class="reveal reveal-delay-7 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">Inspections</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-emerald-50 rounded-full h-2">
+                <div class="bg-emerald-500 h-2 rounded-full progress-fill" style="--target-width: 87%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Scheduling & tracking</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Compliance records</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Tracking -->
+        <div class="reveal reveal-delay-7 bg-white rounded-xl border border-jt-border shadow-card p-4 sm:p-5 card-interactive workflow-card">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-cyan-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-jt-navy">Project Tracking</h4>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="w-full bg-cyan-50 rounded-full h-2">
+                <div class="bg-cyan-500 h-2 rounded-full progress-fill" style="--target-width: 93%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Budget monitoring</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-jt-gray">
+              <i data-lucide="check-circle-2" class="w-3 h-3 text-jt-success"></i>
+              <span>Progress dashboards</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== CUSTOMER SUCCESS READINESS DASHBOARD ==================== -->
+    <section id="readiness" class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16">
+
+      <div class="reveal flex items-center gap-2 mb-4">
+        <i data-lucide="gauge" class="w-4 h-4 text-jt-gray"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">Customer Success Readiness</span>
+      </div>
+
+      <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-card overflow-hidden">
+
+        <!-- Dashboard header -->
+        <div class="px-6 py-4 border-b border-jt-border bg-gray-50/50">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-jt-success"></div>
+              <span class="text-sm font-semibold text-jt-navy">Performance Dashboard</span>
+            </div>
+            <span class="text-xs text-jt-gray">Real-time assessment</span>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="p-4 sm:p-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            <!-- KPI 1 -->
+            <div class="reveal reveal-delay-2 kpi-card bg-jt-bg rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-jt-gray uppercase tracking-wider">Projects Managed</span>
+                <i data-lucide="trending-up" class="w-4 h-4 text-jt-success"></i>
+              </div>
+              <div class="text-2xl font-bold text-jt-navy counter-value" data-target="10">5–10</div>
+              <div class="text-xs text-jt-gray mt-1">Concurrent projects at peak</div>
+              <div class="mt-3 w-full bg-gray-200 rounded-full h-1.5">
+                <div class="bg-jt-orange h-1.5 rounded-full progress-fill" style="--target-width: 85%"></div>
+              </div>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="reveal reveal-delay-3 kpi-card bg-jt-bg rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-jt-gray uppercase tracking-wider">Primary Contact</span>
+                <i data-lucide="user-check" class="w-4 h-4 text-jt-success"></i>
+              </div>
+              <div class="text-2xl font-bold text-jt-navy">Clients & Stakeholders</div>
+              <div class="text-xs text-jt-gray mt-1">Direct relationship owner</div>
+              <div class="mt-3 w-full bg-gray-200 rounded-full h-1.5">
+                <div class="bg-jt-blue h-1.5 rounded-full progress-fill" style="--target-width: 95%"></div>
+              </div>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="reveal reveal-delay-4 kpi-card bg-jt-bg rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-jt-gray uppercase tracking-wider">Daily JobTread Usage</span>
+                <i data-lucide="activity" class="w-4 h-4 text-jt-success"></i>
+              </div>
+              <div class="text-2xl font-bold text-jt-orange counter-value" data-target="100" data-suffix="%">100%</div>
+              <div class="text-xs text-jt-gray mt-1">Part of every workday</div>
+              <div class="mt-3 w-full bg-gray-200 rounded-full h-1.5">
+                <div class="bg-jt-orange h-1.5 rounded-full progress-fill" style="--target-width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="reveal reveal-delay-5 kpi-card bg-jt-bg rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-jt-gray uppercase tracking-wider">Workflow Improvements</span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-jt-orange"></i>
+              </div>
+              <div class="text-2xl font-bold text-jt-navy">10–15%</div>
+              <div class="text-xs text-jt-gray mt-1">Efficiency gains delivered</div>
+              <div class="mt-3 w-full bg-gray-200 rounded-full h-1.5">
+                <div class="bg-emerald-500 h-1.5 rounded-full progress-fill" style="--target-width: 78%"></div>
+              </div>
+            </div>
+
+            <!-- KPI 5 -->
+            <div class="reveal reveal-delay-6 kpi-card bg-jt-bg rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-jt-gray uppercase tracking-wider">Industry Experience</span>
+                <i data-lucide="building" class="w-4 h-4 text-jt-blue"></i>
+              </div>
+              <div class="text-2xl font-bold text-jt-navy">Commercial</div>
+              <div class="text-xs text-jt-gray mt-1">Construction specialization</div>
+              <div class="mt-3 w-full bg-gray-200 rounded-full h-1.5">
+                <div class="bg-jt-blue h-1.5 rounded-full progress-fill" style="--target-width: 90%"></div>
+              </div>
+            </div>
+
+            <!-- KPI 6 -->
+            <div class="reveal reveal-delay-7 kpi-card bg-jt-bg rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-jt-gray uppercase tracking-wider">Communication</span>
+                <i data-lucide="message-circle" class="w-4 h-4 text-jt-success"></i>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="text-2xl font-bold text-jt-success">Excellent</div>
+              </div>
+              <div class="text-xs text-jt-gray mt-1">Cross-functional collaboration</div>
+              <div class="mt-3 w-full bg-gray-200 rounded-full h-1.5">
+                <div class="bg-jt-success h-1.5 rounded-full progress-fill" style="--target-width: 96%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== WHY JOBTREAD ==================== -->
+    <section id="why" class="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16">
+
+      <div class="reveal flex items-center gap-2 mb-4">
+        <i data-lucide="message-square-text" class="w-4 h-4 text-jt-gray"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">Why JobTread</span>
+      </div>
+
+      <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-card p-6 sm:p-8 lg:p-10">
+        <div class="max-w-3xl">
+          <h2 class="text-xl sm:text-2xl font-bold text-jt-navy mb-4">
+            I don't need to learn your software — I already use it.
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-jt-gray leading-relaxed">
+            <p>
+              I've used JobTread every day as an Assistant Project Manager in commercial construction. I've built estimates, managed schedules, tracked budgets, coordinated subs, and communicated with clients — all inside your platform.
+            </p>
+            <p>
+              I understand your customers because I've been one. I know what it's like when a subcontractor misses a deadline and the schedule needs to shift. I know the relief of pulling up a clean daily log during a client walkthrough. I know how much time JobTread saves when it's set up right — and how frustrating it can be when it's not.
+            </p>
+            <p>
+              Helping contractors get the most value from software I already trust is exactly the kind of work I want to do.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-jt-border">
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-jt-orange-light text-jt-orange border border-orange-200">
+                <i data-lucide="box" class="w-3 h-3"></i>
+                Product Knowledge
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-jt-blue border border-blue-200">
+                <i data-lucide="users" class="w-3 h-3"></i>
+                Customer Empathy
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-green-50 text-jt-success border border-green-200">
+                <i data-lucide="heart-handshake" class="w-3 h-3"></i>
+                Partnership Mindset
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-purple-50 text-purple-600 border border-purple-200">
+                <i data-lucide="hard-hat" class="w-3 h-3"></i>
+                Construction Industry
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== PROJECT APPROVAL ==================== -->
+    <section id="approval" class="approval-gradient pt-8 sm:pt-12 pb-12 sm:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+        <div class="reveal flex items-center gap-2 mb-4">
+          <i data-lucide="clipboard-check" class="w-4 h-4 text-jt-gray"></i>
+          <span class="text-xs font-semibold uppercase tracking-wider text-jt-gray">Project Approval</span>
+        </div>
+
+        <div class="reveal reveal-delay-1 bg-white rounded-xl border border-jt-border shadow-elevated p-6 sm:p-8 lg:p-10">
+
+          <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+
+            <!-- Left: checklist -->
+            <div class="flex-1">
+              <h2 class="text-xl sm:text-2xl font-bold text-jt-navy mb-6">Project Review Complete</h2>
+
+              <div class="space-y-3">
+                <div class="check-item flex items-center gap-3 p-3 rounded-lg bg-jt-success-light border border-green-200">
+                  <div class="flex-shrink-0 w-6 h-6 rounded-full bg-jt-success flex items-center justify-center">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <span class="text-sm font-medium text-green-800">Construction Experience Confirmed</span>
+                </div>
+
+                <div class="check-item flex items-center gap-3 p-3 rounded-lg bg-jt-success-light border border-green-200">
+                  <div class="flex-shrink-0 w-6 h-6 rounded-full bg-jt-success flex items-center justify-center">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <span class="text-sm font-medium text-green-800">Daily JobTread Experience Confirmed</span>
+                </div>
+
+                <div class="check-item flex items-center gap-3 p-3 rounded-lg bg-jt-success-light border border-green-200">
+                  <div class="flex-shrink-0 w-6 h-6 rounded-full bg-jt-success flex items-center justify-center">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <span class="text-sm font-medium text-green-800">Customer Success Readiness Confirmed</span>
+                </div>
+
+                <div class="check-item flex items-center gap-3 p-3 rounded-lg bg-jt-success-light border border-green-200">
+                  <div class="flex-shrink-0 w-6 h-6 rounded-full bg-jt-success flex items-center justify-center">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>
+                  </div>
+                  <span class="text-sm font-medium text-green-800">Product Knowledge Confirmed</span>
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="mt-6 flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-jt-success status-badge"></div>
+                <span class="text-sm font-semibold text-jt-success">Ready to Move Forward</span>
+              </div>
+            </div>
+
+            <!-- Right: action card -->
+            <div class="lg:w-80 flex-shrink-0">
+              <div class="bg-gradient-to-br from-jt-orange-light to-orange-50 rounded-xl border border-orange-200 p-6">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="arrow-right-circle" class="w-5 h-5 text-jt-orange"></i>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-jt-orange">Next Action Required</span>
+                </div>
+                <h3 class="text-lg font-bold text-jt-navy mb-4">Approve Candidate</h3>
+
+                <!-- Primary CTA -->
+                <a href="mailto:aliaboushaaban219@gmail.com?subject=JobTread%20CSM%20Interview%20—%20Ali%20Aboushaaban&body=Hi%20Ali%2C%0A%0AWe%27d%20like%20to%20schedule%20an%20interview%20to%20discuss%20the%20Customer%20Success%20Manager%20role.%0A%0A" class="flex items-center justify-center gap-2 w-full px-5 py-3 bg-jt-orange hover:bg-jt-orange-dark text-white font-semibold text-sm rounded-lg transition-all shadow-sm hover:shadow-md mb-3">
+                  <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                  Schedule Interview
+                </a>
+
+                <!-- Secondary CTAs -->
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="resume.pdf" target="_blank" class="flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-gray-50 text-jt-slate font-medium text-xs rounded-lg border border-jt-border transition-colors">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                    View Resume
+                  </a>
+                  <a href="https://www.linkedin.com/in/ali-aboushaaban-692791219" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 bg-white hover:bg-gray-50 text-jt-slate font-medium text-xs rounded-lg border border-jt-border transition-colors">
+                    <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                    LinkedIn
+                  </a>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-orange-200/50">
+                  <div class="flex items-center gap-2 text-xs text-jt-gray">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>aliaboushaaban219@gmail.com</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+          <p class="text-xs text-jt-gray-light">
+            Built as a JobTread project dashboard experience — because understanding the product starts before day one.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Intersection Observer for reveal animations
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Intersection Observer for check items (staggered)
+    const checkObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const items = entry.target.querySelectorAll('.check-item');
+          items.forEach((item, i) => {
+            setTimeout(() => {
+              item.classList.add('visible');
+            }, i * 150);
+          });
+          checkObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const approvalSection = document.querySelector('#approval .reveal-delay-1');
+    if (approvalSection) {
+      checkObserver.observe(approvalSection);
+    }
+
+    // Intersection Observer for progress bars
+    const progressObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.progress-fill');
+          bars.forEach((bar, i) => {
+            setTimeout(() => {
+              bar.classList.add('animate');
+            }, i * 100);
+          });
+          progressObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('section, nav').forEach(section => {
+      progressObserver.observe(section);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Nav shadow on scroll
+    const nav = document.querySelector('nav');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 10) {
+        nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.06)';
+      } else {
+        nav.style.boxShadow = '0 1px 3px 0 rgba(0,0,0,0.08)';
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
